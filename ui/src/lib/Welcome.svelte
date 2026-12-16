@@ -3,7 +3,7 @@
   import { cubicOut } from "svelte/easing";
   import { fly, scale } from "svelte/transition";
   import { call, isTauri, pickFolder } from "./api";
-  import { APP_NAME, TAGLINE, logoFor } from "./brand";
+  import { APP_NAME, STAGE, TAGLINE, logoFor } from "./brand";
   import CloneDialog from "./CloneDialog.svelte";
   import ImportDialog from "./ImportDialog.svelte";
   import ThemeToggle from "./ThemeToggle.svelte";
@@ -66,7 +66,7 @@
     <div class="brand">
       <img class="logo" src={logoFor()} width="64" height="64" alt="" />
       <div>
-        <h1>{APP_NAME}</h1>
+        <h1>{APP_NAME} <span class="stage" title="GitOcean is in beta: expect rough edges, and please report bugs">{STAGE}</span></h1>
         <div class="faint">{TAGLINE}</div>
       </div>
     </div>
@@ -163,4 +163,18 @@
   .x { opacity: 0; transition: opacity 0.15s; margin-right: 4px; }
   li:hover .x { opacity: 1; }
   .empty { font-size: 12.5px; line-height: 1.55; margin: 4px 0 0; }
+  .stage {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 6px;
+    padding: 1px 8px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, #e08a1e, #d9631e);
+    box-shadow: 0 1px 4px rgba(var(--shadow-rgb), 0.18);
+  }
 </style>

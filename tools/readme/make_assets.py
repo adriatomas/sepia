@@ -13,6 +13,7 @@ FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-se
 # ---------------------------------------------------------------- badges
 
 BADGES = [
+    ("status", "status", "beta", "#d9731e"),
     ("macos", "platform", "macOS 14+", "#3d4a5c"),
     ("rust", "core", "Rust", "#b7410e"),
     ("tauri", "shell", "Tauri 2", "#1f8f9e"),

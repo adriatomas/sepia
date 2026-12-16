@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">GitOcean</h1>
+<h1 align="center">GitOcean <sup>beta</sup></h1>
 
 <p align="center">
   <b>A fast, private Git client for macOS.</b><br>
@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <img src="docs/images/badges/status.svg" alt="Status: beta">
   <img src="docs/images/badges/macos.svg" alt="macOS 14+">
   <img src="docs/images/badges/rust.svg" alt="Core: Rust">
   <img src="docs/images/badges/tauri.svg" alt="Shell: Tauri 2">
@@ -31,6 +32,11 @@
   <a href="#shortcuts">Shortcuts</a> ·
   <a href="#privacy">Privacy</a>
 </p>
+
+> [!NOTE]
+> 🧪 **GitOcean is in beta.** It already handles everyday work — it was built and tested against real
+> repositories — but it is young: expect rough edges, and keep your usual tools at hand for anything
+> critical. Bug reports and ideas are very welcome.
 
 <a id="why"></a>
 
