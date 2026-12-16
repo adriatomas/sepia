@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" role="img"
+  aria-label="Benchmarks: size on disk and memory use of GitKraken, GitHub Desktop and GitOcean">
+  <style>
+    .card { fill: #fbf7ef; stroke: #e6dccb; }
+    .title { font: 700 17px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #2b2a26; }
+    .sub { font: 400 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #7a7468; }
+    .name { font: 500 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #4a463e; }
+    .value { font: 600 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #4a463e; }
+    .mine { fill: #1b7f86; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      .card { fill: #0f1a2b; stroke: #22324a; }
+      .title { fill: #e8eef7; }
+      .sub { fill: #8fa0b8; }
+      .name, .value { fill: #c9d4e5; }
+      .mine { fill: #5fd7e6; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="ocean" x1="0" x2="1"><stop offset="0" stop-color="#1f8f9e"/><stop offset="1" stop-color="#5fd7e6"/></linearGradient>
+  </defs>
+  <rect class="card" x="1" y="1" width="758" height="388" rx="16"/>
+  <g>
+    <text class="title" x="24" y="32">Size on disk</text>
+    <text class="sub" x="24" y="50">The .app bundle, measured with du — smaller is better</text>
+    <text class="name" x="176" y="80" text-anchor="end">GitKraken 12.8</text>
+    <rect x="190" y="62" width="470.0" height="26" rx="7" fill="#8e7cc3"/>
+    <text class="value" x="670.0" y="80">665 MB</text>
+    <text class="name" x="176" y="120" text-anchor="end">GitHub Desktop 3.4</text>
+    <rect x="190" y="102" width="281.3" height="26" rx="7" fill="#8a94a6"/>
+    <text class="value" x="481.3" y="120">398 MB</text>
+    <text class="name mine" x="176" y="160" text-anchor="end">GitOcean 0.1</text>
+    <rect x="190" y="142" width="4.0" height="26" rx="7" fill="url(#ocean)"/>
+    <text class="value mine" x="204.0" y="160">5.6 MB</text>
+  </g>
+  <g>
+    <text class="title" x="24" y="222">Memory with a repository open</text>
+    <text class="sub" x="24" y="240">Physical footprint of every process of the app (macOS footprint) — smaller is better</text>
+    <text class="name" x="176" y="270" text-anchor="end">GitKraken 12.8</text>
+    <rect x="190" y="252" width="470.0" height="26" rx="7" fill="#8e7cc3"/>
+    <text class="value" x="670.0" y="270">747 MB</text>
+    <text class="name" x="176" y="310" text-anchor="end">GitHub Desktop 3.4</text>
+    <rect x="190" y="292" width="374.4" height="26" rx="7" fill="#8a94a6"/>
+    <text class="value" x="574.4" y="310">595 MB</text>
+    <text class="name mine" x="176" y="350" text-anchor="end">GitOcean 0.1</text>
+    <rect x="190" y="332" width="95.0" height="26" rx="7" fill="url(#ocean)"/>
+    <text class="value mine" x="295.0" y="350">151 MB</text>
+  </g>
+</svg>

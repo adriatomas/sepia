@@ -1,0 +1,12 @@
+[package]
+name = "gitocean-devbridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Development-only HTTP bridge exposing the gitocean-core RPC on 127.0.0.1 (lets the UI run in a browser)"
+publish = false
+
+[dependencies]
+gitocean-core = { path = "../../crates/gitocean-core" }
+serde_json = "1.0.157"
+tiny_http = "0.12.0"
