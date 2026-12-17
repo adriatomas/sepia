@@ -22,6 +22,8 @@
   import Graph from "./Graph.svelte";
   import Icon from "./Icon.svelte";
   import LeftPanel from "./LeftPanel.svelte";
+  import Splitter from "./Splitter.svelte";
+  import { layout, MIN_CENTER, PANEL, type Side } from "./layout.svelte";
   import WipPanel from "./WipPanel.svelte";
   import { toast, toastError } from "./toast.svelte";
   import type {
@@ -38,8 +40,38 @@
   let diffReload = $state(0);
   let generation = $state(0);
   let busyOp = $state<string | null>(null);
-  let showLeft = $state(true);
-  let showRight = $state(true);
+  // side panels: their size and visibility are shared by every tab and remembered (see layout.svelte.ts)
+  let repoWidth = $state(0);
+  let resizing = $state(false);
+  // padding (8 + 8) and the two column gaps (8 + 8)
+  const FRAME = 32;
+  /** Widths as shown: the saved ones, scaled down when the window can't fit them next to the graph. */
+  const shown = $derived.by(() => {
+    const left = layout.showLeft ? layout.left : 0;
+    const right = layout.showRight ? layout.right : 0;
+    const room = repoWidth - FRAME - MIN_CENTER;
+    if (!repoWidth || left + right <= room) return { left, right };
+    const scale = Math.max(0, room) / (left + right);
+    const fit = (w: number, side: Side) => (w ? Math.max(PANEL[side].min, Math.floor(w * scale)) : 0);
+    let l = fit(left, "left");
+    let r = fit(right, "right");
+    // one of them stopped at its minimum: the other one gives up the difference
+    if (l && r && l + r > room) {
+      if (l === PANEL.left.min) r = Math.max(PANEL.right.min, room - l);
+      else l = Math.max(PANEL.left.min, room - r);
+    }
+    return { left: l, right: r };
+  });
+  /** Widest a panel can be dragged while keeping the graph at its minimum. */
+  const widest = (other: number, side: Side) =>
+    Math.max(PANEL[side].min, Math.min(PANEL[side].max, repoWidth - FRAME - MIN_CENTER - other));
+  /** What's on screen becomes the saved size as soon as the user adjusts a panel (matters when a narrow window had shrunk them). */
+  function resizePanel(side: Side, w: number) {
+    const { left, right } = shown;
+    if (layout.showLeft) layout.left = left;
+    if (layout.showRight) layout.right = right;
+    layout[side] = w;
+  }
   let newBranch = $state<string | null>(null);
   let pullIssue = $state<PullIssue | null>(null);
   let pullBusy = $state(false);
@@ -230,7 +262,7 @@
       const n = r.conflicts.length;
       toast("error", `${done}, but ${n === 1 ? "1 file conflicts" : `${n} files conflict`} with your local changes: resolve ${n === 1 ? "it" : "them"} (a backup stays in Stashes)`);
       select({ kind: "wip" });
-      showRight = true;
+      layout.showRight = true;
       openConflict(r.conflicts[0]);
     } else if (r.overlaps.length) {
       toast("success", `${done}. The pull also added ${r.overlaps.join(", ")}: your version is shown as a change over it`);
@@ -256,7 +288,7 @@
         pullIssue = null;
         toast("error", "The pull stopped on conflicts: resolve them, stage them and press Continue (or Abort). Your local changes come back when it ends");
         select({ kind: "wip" });
-        showRight = true;
+        layout.showRight = true;
       } else {
         pullIssue = null;
         toastError(e);
@@ -317,7 +349,7 @@
         // git's own hints talk about CLI commands; the banner offers the buttons instead
         toast("error", "Conflicts: resolve them, stage them and press Continue (or Abort)");
         select({ kind: "wip" });
-        showRight = true;
+        layout.showRight = true;
       } else if (!(e instanceof RpcError && e.code === "not_merged")) {
         toastError(e);
       }
@@ -580,12 +612,12 @@
     if (!e.metaKey) return;
     const k = e.key.toLowerCase();
     if (k === "l") { e.preventDefault(); fetchAll(); }
-    else if (k === "j") { e.preventDefault(); showLeft = !showLeft; }
-    else if (k === "k") { e.preventDefault(); showRight = !showRight; }
+    else if (k === "j") { e.preventDefault(); layout.showLeft = !layout.showLeft; }
+    else if (k === "k") { e.preventDefault(); layout.showRight = !layout.showRight; }
     else if (k === "b") { e.preventDefault(); newBranch = ""; }
     else if (k === "s" && e.shiftKey) { e.preventDefault(); op("stage", "repo.stageAll"); }
     else if (k === "u" && e.shiftKey) { e.preventDefault(); op("unstage", "repo.unstageAll"); }
-    else if (k === "m" && e.shiftKey) { e.preventDefault(); select({ kind: "wip" }); showRight = true; tick().then(() => wipPanel?.focusMessage()); }
+    else if (k === "m" && e.shiftKey) { e.preventDefault(); select({ kind: "wip" }); layout.showRight = true; tick().then(() => wipPanel?.focusMessage()); }
   }
 
   onMount(() => {
@@ -667,7 +699,7 @@
   />
 {/if}
 
-<div class="repo" class:no-left={!showLeft} class:no-right={!showRight}>
+<div class="repo" class:resizing bind:clientWidth={repoWidth} style:grid-template-columns="{shown.left}px minmax(0, 1fr) {shown.right}px">
   <div class="toolbar" class:tauri={isTauri} data-tauri-drag-region>
     <img class="app-logo" src={logoFor()} width="24" height="24" alt={APP_NAME} title={APP_NAME} />
     <button class="ghost repo-name" title="Close repository" onclick={onclose}>
@@ -714,7 +746,9 @@
     <ThemeToggle />
   </div>
 
-  {#if showLeft}
+  {#if layout.showLeft}
+    <Splitter side="left" label="Resize the branches panel" width={shown.left} min={PANEL.left.min} max={widest(shown.right, "left")}
+      initial={PANEL.left.initial} onresize={(w) => resizePanel("left", w)} ondragging={(on) => (resizing = on)} />
     <div class="left card" transition:fade={{ duration: dur(150) }}>
       <LeftPanel {refs} onreveal={revealFromView} oncheckout={checkout} onmenu={refMenu}
         {pulls}
@@ -833,7 +867,9 @@
     <TerminalPanel repoPath={info.path} visible={termOpen} bind:height={termHeight} onhide={() => (termOpen = false)} />
   </div>
 
-  {#if showRight}
+  {#if layout.showRight}
+    <Splitter side="right" label="Resize the details panel" width={shown.right} min={PANEL.right.min} max={widest(shown.left, "right")}
+      initial={PANEL.right.initial} onresize={(w) => resizePanel("right", w)} ondragging={(on) => (resizing = on)} />
     <div class="right card" transition:fade={{ duration: dur(150) }}>
       {#key selection?.kind === "commit" ? selection.sha : selection?.kind}
         <div class="pane" in:fly={{ x: 10, duration: dur(170), easing: cubicOut }}>
@@ -853,9 +889,9 @@
 
 <style>
   .repo {
+    position: relative; /* containing block for the dividers, see Splitter */
     height: 100%;
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr) 380px;
     grid-template-rows: 50px minmax(0, 1fr);
     grid-template-areas: "tb tb tb" "left center right";
     column-gap: 8px;
@@ -867,9 +903,7 @@
       var(--app-bg);
     transition: grid-template-columns 0.22s var(--ease);
   }
-  .repo.no-left { grid-template-columns: 0 minmax(0, 1fr) 380px; }
-  .repo.no-right { grid-template-columns: 240px minmax(0, 1fr) 0; }
-  .repo.no-left.no-right { grid-template-columns: 0 minmax(0, 1fr) 0; }
+  .repo.resizing { transition: none; } /* follow the pointer, don't chase it */
   .toolbar {
     grid-area: tb;
     display: flex;

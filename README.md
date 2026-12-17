@@ -159,6 +159,7 @@ Your numbers will differ with your repositories; the scripts are in [`tools/`](t
 - 🖥️ **Integrated terminal** (⌥⌘T): your own shell in the repository folder; it keeps running while hidden.
 - 🗂️ **Tabs** for several repositories (⌘T, ⌘W, ⌘1…9, ⇧⌘T to reopen), remembered between launches.
 - 🌗 **Light and dark themes** — follow the system or pick one.
+- ↔️ **Resizable panels**: drag the gap beside the branches or the details panel (double-click resets it); sizes and hidden panels are remembered.
 - 🔄 **Live refresh** when files change (build output and other ignored files don't count).
 
 <p align="center">
@@ -232,7 +233,7 @@ open -a Sepia --args /path/to/a/repo     # or open it and pick a repository
 | ⌘T / ⌘W / ⇧⌘T | New tab / close tab / reopen closed tab |
 | ⌘1 … ⌘9 | Go to tab |
 | ↑ ↓ · J K | Previous / next commit |
-| ⌘J / ⌘K | Show or hide the left / right panel |
+| ⌘J / ⌘K | Show or hide the left / right panel (drag the gap beside it to resize) |
 | Esc | Close the diff or the current view |
 
 <a id="privacy"></a>
