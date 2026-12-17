@@ -88,7 +88,7 @@
     {:else}
       <p class="hint faint">
         Uses your git credentials: SSH keys from the agent, or the macOS Keychain for HTTPS.
-        GitOcean has no accounts and stores no passwords.
+        Sepia has no accounts and stores no passwords.
       </p>
     {/if}
 

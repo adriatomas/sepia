@@ -15,7 +15,7 @@ const EXTRA_PATHS: &[&str] = &["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"
 fn git_binary() -> &'static PathBuf {
     static BIN: OnceLock<PathBuf> = OnceLock::new();
     BIN.get_or_init(|| {
-        if let Ok(custom) = std::env::var("GITOCEAN_GIT") {
+        if let Ok(custom) = std::env::var("SEPIA_GIT") {
             return PathBuf::from(custom);
         }
         for dir in ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"] {

@@ -1,16 +1,16 @@
 [package]
-name = "gitocean"
+name = "sepia"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "GitOcean desktop app (Tauri shell)"
-default-run = "gitocean"
+description = "Sepia desktop app (Tauri shell)"
+default-run = "sepia"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-gitocean-core = { path = "../crates/gitocean-core" }
+sepia-core = { path = "../crates/sepia-core" }
 notify-debouncer-mini = "0.8.0"
 serde_json = "1.0.157"
 tauri = { version = "2", features = [] }

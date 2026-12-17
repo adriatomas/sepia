@@ -66,7 +66,7 @@
     <div class="brand">
       <img class="logo" src={logoFor()} width="64" height="64" alt="" />
       <div>
-        <h1>{APP_NAME} <span class="stage" title="GitOcean is in beta: expect rough edges, and please report bugs">{STAGE}</span></h1>
+        <h1>{APP_NAME} <span class="stage" title="Sepia is in beta: expect rough edges, and please report bugs">{STAGE}</span></h1>
         <div class="faint">{TAGLINE}</div>
       </div>
     </div>

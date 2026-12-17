@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/gitocean-core", "src-tauri", "tools/devbridge"]
+members = ["crates/sepia-core", "src-tauri", "tools/devbridge"]
 
 [workspace.package]
 version = "0.1.0"

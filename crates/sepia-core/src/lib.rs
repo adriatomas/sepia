@@ -1,4 +1,4 @@
-//! GitOcean core.
+//! Sepia core.
 //!
 //! Everything here is UI-agnostic: it shells out to the system `git`, parses its
 //! machine-readable output, lays out the commit graph and exposes one JSON RPC
@@ -25,7 +25,7 @@ pub mod term;
 pub mod undo;
 
 /// Single source of truth for the product name (rename here and in tauri.conf.json).
-pub const APP_NAME: &str = "GitOcean";
+pub const APP_NAME: &str = "Sepia";
 pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 pub use error::{Error, Result};

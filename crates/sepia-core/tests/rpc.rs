@@ -1,6 +1,6 @@
 //! Integration tests: real `git` against throw-away repositories.
 
-use gitocean_core::rpc::Core;
+use sepia_core::rpc::Core;
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -11,7 +11,7 @@ static ENV: Once = Once::new();
 /// Isolate tests from the user's ~/.gitconfig (signing, hooks, default branch…).
 fn isolate_git_config() {
     ENV.call_once(|| {
-        let dir = std::env::temp_dir().join(format!("gitocean-test-gitconfig-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sepia-test-gitconfig-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let cfg = dir.join("gitconfig");
         std::fs::write(
@@ -75,7 +75,7 @@ impl Fixture {
             .unwrap_or_else(|e| panic!("{method} failed: {e}"))
     }
 
-    fn call_err(&self, method: &str, mut params: Value) -> gitocean_core::Error {
+    fn call_err(&self, method: &str, mut params: Value) -> sepia_core::Error {
         params["repo"] = json!(self.repo_str());
         self.core.call(method, params).expect_err("expected an error")
     }
@@ -1119,7 +1119,7 @@ fn undo_and_redo_commit_cherry_pick_and_checkout() {
     // redoing a checkout is still safe after an outside commit on that branch
     f.commit_file("x.txt", "x", "outside commit on side");
     assert_eq!(f.call("repo.redo", json!({}))["label"], "checkout of main");
-    // but main moves outside GitOcean: redoing the cherry-pick must refuse, not guess
+    // but main moves outside Sepia: redoing the cherry-pick must refuse, not guess
     f.commit_file("y.txt", "y", "outside commit on main");
     let e = f.call_err("repo.redo", json!({}));
     assert_eq!(e.code(), "invalid_params", "{e}");

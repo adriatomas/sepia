@@ -1,11 +1,11 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.jpg">
-    <img src="docs/images/hero.jpg" alt="GitOcean — the open-source Git client for macOS" width="100%">
+    <img src="docs/images/hero.jpg" alt="Sepia — the open-source Git client for macOS" width="100%">
   </picture>
 </p>
 
-<h1 align="center">GitOcean <sup>beta</sup></h1>
+<h1 align="center">Sepia <sup>beta</sup></h1>
 
 <p align="center">
   <b>A fast, private Git client for macOS.</b><br>
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <a href="#why">Why GitOcean</a> ·
+  <a href="#why">Why Sepia</a> ·
   <a href="#benchmarks">Benchmarks</a> ·
   <a href="#features">Features</a> ·
   <a href="#compare">Compare</a> ·
@@ -34,13 +34,13 @@
 </p>
 
 > [!NOTE]
-> 🧪 **GitOcean is in beta.** It already handles everyday work — it was built and tested against real
+> 🧪 **Sepia is in beta.** It already handles everyday work — it was built and tested against real
 > repositories — but it is young: expect rough edges, and keep your usual tools at hand for anything
 > critical. Bug reports and ideas are very welcome.
 
 <a id="why"></a>
 
-## ✨ Why GitOcean
+## ✨ Why Sepia
 
 <table>
   <tr>
@@ -74,10 +74,10 @@
 ## 📊 Benchmarks
 
 <p align="center">
-  <img src="docs/images/benchmarks.svg" alt="Size on disk: GitKraken 665 MB, GitHub Desktop 398 MB, GitOcean 5.6 MB. Memory with a repository open: GitKraken 747 MB, GitHub Desktop 595 MB, GitOcean 151 MB." width="100%">
+  <img src="docs/images/benchmarks.svg" alt="Size on disk: GitKraken 665 MB, GitHub Desktop 398 MB, Sepia 5.6 MB. Memory with a repository open: GitKraken 747 MB, GitHub Desktop 595 MB, Sepia 151 MB." width="100%">
 </p>
 
-| | GitKraken 12.8 | GitHub Desktop 3.4 | **GitOcean 0.1** |
+| | GitKraken 12.8 | GitHub Desktop 3.4 | **Sepia 0.1** |
 |---|:---:|:---:|:---:|
 | 📦 **Size on disk** | 665 MB | 398 MB | **5.6 MB** · 119× smaller |
 | 🧠 **Memory, repo open** | 747 MB | 595 MB | **151 MB** · 5× less |
@@ -88,7 +88,7 @@
 
 **Speed on a big repository** — [Homebrew/brew](https://github.com/Homebrew/brew), 54,693 commits:
 
-| ⏱️ Task | GitOcean |
+| ⏱️ Task | Sepia |
 |---|---:|
 | Open the repository | 15 ms |
 | Working-tree status | 50 ms |
@@ -104,14 +104,14 @@
 - **Machine:** Apple M3, 16 GB, macOS 14.4.1, git 2.39.3 — 16 December 2026.
 - **Size:** `du -sh` of each installed `.app`.
 - **Memory:** physical footprint (`footprint`, the number macOS itself uses) added up over **every**
-  process of the app. For GitOcean that includes the WebKit content, GPU and networking processes.
-  - GitOcean: median of 3 launches with a 278-commit repository open — `tools/measure-ram.sh`.
+  process of the app. For Sepia that includes the WebKit content, GPU and networking processes.
+  - Sepia: median of 3 launches with a 278-commit repository open — `tools/measure-ram.sh`.
   - GitKraken: one reading while in everyday use.
   - GitHub Desktop: one reading 18 s after launch, with the repository it had open last.
-- **Speed:** GitOcean's core through its release-mode bridge, median of 5 runs — `tools/bench-rpc.sh`.
+- **Speed:** Sepia's core through its release-mode bridge, median of 5 runs — `tools/bench-rpc.sh`.
 - **Telemetry:** endpoints found in the app bundles — GitKraken: `otel.gitkraken.com`,
   `ingest.sentry.io`, `configs.gitkraken.dev`; GitHub Desktop: `central.github.com/api/usage/desktop`
-  with a setting to opt out. GitOcean: none — `lsof` shows no connections other than your remotes and,
+  with a setting to opt out. Sepia: none — `lsof` shows no connections other than your remotes and,
   for pull requests, the GitHub/GitLab API.
 
 Your numbers will differ with your repositories; the scripts are in [`tools/`](tools).
@@ -164,7 +164,7 @@ Your numbers will differ with your repositories; the scripts are in [`tools/`](t
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/concept-ui-dark.jpg">
-    <img src="docs/images/concept-ui.jpg" alt="GitOcean interface concept" width="100%">
+    <img src="docs/images/concept-ui.jpg" alt="Sepia interface concept" width="100%">
   </picture>
   <br><sub>Design concept used to guide the interface (generated image, not a screenshot).</sub>
 </p>
@@ -173,7 +173,7 @@ Your numbers will differ with your repositories; the scripts are in [`tools/`](t
 
 ## 🆚 How it compares
 
-| | GitKraken | GitHub Desktop | **GitOcean** |
+| | GitKraken | GitHub Desktop | **Sepia** |
 |---|:---:|:---:|:---:|
 | Visual commit graph | ✅ | ❌ | ✅ |
 | Line-by-line staging | ✅ | ✅ | ✅ |
@@ -193,14 +193,14 @@ Your numbers will differ with your repositories; the scripts are in [`tools/`](t
 
 ## 🚀 Install
 
-GitOcean isn't on the App Store or Homebrew yet — building it takes a couple of minutes.
+Sepia isn't on the App Store or Homebrew yet — building it takes a couple of minutes.
 
 **1. Get the tools** — [Rust](https://rustup.rs) (stable), Node 20+, Xcode Command Line Tools and `git`.
 
 **2. Build the app**
 
 ```bash
-git clone <this-repository> gitocean && cd gitocean
+git clone <this-repository> sepia && cd sepia
 npm --prefix ui install
 npm --prefix ui run build
 cd src-tauri && ../ui/node_modules/.bin/tauri build --bundles app
@@ -209,8 +209,8 @@ cd src-tauri && ../ui/node_modules/.bin/tauri build --bundles app
 **3. Move it to Applications**
 
 ```bash
-ditto ../target/release/bundle/macos/GitOcean.app /Applications/GitOcean.app
-open -a GitOcean --args /path/to/a/repo     # or open it and pick a repository
+ditto ../target/release/bundle/macos/Sepia.app /Applications/Sepia.app
+open -a Sepia --args /path/to/a/repo     # or open it and pick a repository
 ```
 
 > 💡 The build is signed ad hoc for your own Mac. If you copy it to another Mac, open it the first time
@@ -239,7 +239,7 @@ open -a GitOcean --args /path/to/a/repo     # or open it and pick a repository
 
 ## 🔐 Privacy
 
-GitOcean has no servers and no account. Here is **everything** it connects to:
+Sepia has no servers and no account. Here is **everything** it connects to:
 
 | What | When | Why |
 |---|---|---|
@@ -268,7 +268,7 @@ No analytics, no crash reports, no update checks. For pull requests it reuses yo
 npm --prefix ui install
 cargo test --workspace                       # core, terminal, pull requests, file watcher
 # The interface in a browser against real repositories (no Tauri):
-cargo run -p gitocean-devbridge -- /path/to/repo &
+cargo run -p sepia-devbridge -- /path/to/repo &
 npm --prefix ui run dev                      # http://localhost:5174
 # Native app in development mode:
 cd src-tauri && ../ui/node_modules/.bin/tauri dev
@@ -276,7 +276,7 @@ cd src-tauri && ../ui/node_modules/.bin/tauri dev
 
 | Folder | Contents |
 |---|---|
-| `crates/gitocean-core` | Git backend, parsers, lane layout, terminal, GitHub/GitLab client, RPC |
+| `crates/sepia-core` | Git backend, parsers, lane layout, terminal, GitHub/GitLab client, RPC |
 | `src-tauri` | Window, `rpc` command, file watcher, native menu, Dock icon per theme |
 | `ui` | Svelte 5 + Vite interface |
 | `tools/devbridge` | Development-only HTTP bridge (runs the interface in a browser) |
@@ -287,12 +287,12 @@ cd src-tauri && ../ui/node_modules/.bin/tauri dev
 
 </details>
 
-## ™️ Name
+## 🦑 Why "Sepia"?
 
-"GitOcean" is a working name for personal use. Before publishing, check the
-[Git trademark policy](https://git-scm.com/about/trademark): using "Git" inside a compound name needs
-permission from Software Freedom Conservancy; without it, the accepted form is "[Product] for Git".
-GitOcean is not affiliated with GitKraken, Axosoft or GitHub.
+A sepia is a cuttlefish — a clever, eight-armed cousin of the octopus — and the warm brown ink it gives
+its name to is the colour of the light theme. The app used to be called *GitOcean*; it was renamed so as
+not to borrow the "Git" trademark, which the [Git trademark policy](https://git-scm.com/about/trademark)
+reserves. Sepia is not affiliated with Git, GitKraken, Axosoft or GitHub.
 
 ## 📄 License
 

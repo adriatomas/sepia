@@ -27,9 +27,9 @@
   const tokenUrl = $derived(
     github
       ? forge.host === "github.com"
-        ? "https://github.com/settings/tokens/new?scopes=repo&description=GitOcean"
-        : `https://${forge.host}/settings/tokens/new?scopes=repo&description=GitOcean`
-      : `https://${forge.host}/-/user_settings/personal_access_tokens?name=GitOcean&scopes=api`,
+        ? "https://github.com/settings/tokens/new?scopes=repo&description=Sepia"
+        : `https://${forge.host}/settings/tokens/new?scopes=repo&description=Sepia`
+      : `https://${forge.host}/-/user_settings/personal_access_tokens?name=Sepia&scopes=api`,
   );
 
   async function save() {
@@ -74,13 +74,13 @@
   <div class="wrap">
     <p class="lead">
       To view and create {github ? "pull requests" : "merge requests"} for <strong>{forge.path}</strong>,
-      GitOcean talks to the <strong>{forge.host}</strong> API, and nothing else.
+      Sepia talks to the <strong>{forge.host}</strong> API, and nothing else.
     </p>
 
     {#if github}
       <div class="option">
         <div class="opt-title"><Icon name="terminal" /> GitHub CLI</div>
-        <p class="faint">If you use <code>gh</code>, GitOcean reuses its session without storing anything. Sign in with <code>gh auth login</code>, then click Retry with gh.</p>
+        <p class="faint">If you use <code>gh</code>, Sepia reuses its session without storing anything. Sign in with <code>gh auth login</code>, then click Retry with gh.</p>
         <button onclick={retryCli} disabled={busy}><Icon name="refresh" /> Retry with gh</button>
       </div>
     {/if}

@@ -5,7 +5,10 @@ use crate::error::{Error, Result};
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
-pub const SERVICE: &str = "dev.local.gitocean";
+pub const SERVICE: &str = "dev.local.sepia";
+/// Service name used while the app was called GitOcean.
+#[cfg(target_os = "macos")]
+const LEGACY_SERVICE: &str = "dev.local.gitocean";
 
 #[derive(Debug, Clone)]
 pub enum Secrets {
@@ -15,10 +18,10 @@ pub enum Secrets {
 }
 
 impl Secrets {
-    /// `GITOCEAN_SECRETS_FILE` wins (development: never touches the real
+    /// `SEPIA_SECRETS_FILE` wins (development: never touches the real
     /// Keychain); otherwise the Keychain, or a file next to the settings.
     pub fn from_env(config_dir: &std::path::Path) -> Self {
-        if let Some(p) = std::env::var_os("GITOCEAN_SECRETS_FILE") {
+        if let Some(p) = std::env::var_os("SEPIA_SECRETS_FILE") {
             return Secrets::File(PathBuf::from(p));
         }
         #[cfg(target_os = "macos")]
@@ -33,9 +36,19 @@ impl Secrets {
     pub fn get(&self, account: &str) -> Option<String> {
         match self {
             #[cfg(target_os = "macos")]
-            Secrets::Keychain => security_framework::passwords::get_generic_password(SERVICE, account)
-                .ok()
-                .and_then(|b| String::from_utf8(b).ok()),
+            Secrets::Keychain => {
+                let read = |service| {
+                    security_framework::passwords::get_generic_password(service, account)
+                        .ok()
+                        .and_then(|b| String::from_utf8(b).ok())
+                };
+                read(SERVICE).or_else(|| {
+                    // saved before the rename: move it to the new name
+                    let token = read(LEGACY_SERVICE)?;
+                    let _ = security_framework::passwords::set_generic_password(SERVICE, account, token.as_bytes());
+                    Some(token)
+                })
+            }
             Secrets::File(p) => read_file(p).remove(account),
         }
     }
@@ -59,6 +72,7 @@ impl Secrets {
             Secrets::Keychain => {
                 // deleting a missing item is fine
                 let _ = security_framework::passwords::delete_generic_password(SERVICE, account);
+                let _ = security_framework::passwords::delete_generic_password(LEGACY_SERVICE, account);
                 Ok(())
             }
             Secrets::File(p) => {

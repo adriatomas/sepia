@@ -233,7 +233,7 @@
     const up = () => {
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
-      localStorage.setItem("gitocean.termHeight", String(height));
+      localStorage.setItem("sepia.termHeight", String(height));
     };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);

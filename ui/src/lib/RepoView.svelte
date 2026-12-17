@@ -48,7 +48,7 @@
   let centerView = $state<CenterView | null>(null);
   // integrated terminal (the shell survives tab switches, see TerminalPanel)
   let termOpen = $state(untrack(() => terminalWasOpen(info.path)));
-  let termHeight = $state(Number(localStorage.getItem("gitocean.termHeight")) || 260);
+  let termHeight = $state(Number(localStorage.getItem("sepia.termHeight")) || 260);
 
   // ---- pull requests (GitHub) / merge requests (GitLab)
   let pulls = $state<PullsState | null>(null);
@@ -294,7 +294,7 @@
     const n = new Set([...(status?.staged ?? []), ...(status?.unstaged ?? []), ...(status?.conflicted ?? [])].map((f) => f.path)).size;
     confirmDanger(
       "Discard all changes?",
-      `${n === 1 ? "1 changed file goes" : `${n} changed files go`} back to the last commit, and new untracked files are removed. Ignored files are not touched. You can undo it with ⌘Z while GitOcean is open.`,
+      `${n === 1 ? "1 changed file goes" : `${n} changed files go`} back to the last commit, and new untracked files are removed. Ignored files are not touched. You can undo it with ⌘Z while Sepia is open.`,
       "Discard all",
       () => act("discard-all", "repo.discardAll", {}, "All changes discarded (⌘Z to undo)"),
     );
@@ -597,16 +597,16 @@
     const onUndo = () => undoRedo("undo");
     const onRedo = () => undoRedo("redo");
     const onTerm = () => (termOpen = !termOpen);
-    window.addEventListener("gitocean:undo", onUndo);
-    window.addEventListener("gitocean:redo", onRedo);
-    window.addEventListener("gitocean:terminal", onTerm);
+    window.addEventListener("sepia:undo", onUndo);
+    window.addEventListener("sepia:redo", onRedo);
+    window.addEventListener("sepia:terminal", onTerm);
     onRepoChanged(() => refresh()).then((u) => (closed ? u() : (unlisten = u)));
     return () => {
       closed = true;
       unlisten?.();
-      window.removeEventListener("gitocean:undo", onUndo);
-      window.removeEventListener("gitocean:redo", onRedo);
-      window.removeEventListener("gitocean:terminal", onTerm);
+      window.removeEventListener("sepia:undo", onUndo);
+      window.removeEventListener("sepia:redo", onRedo);
+      window.removeEventListener("sepia:terminal", onTerm);
       unwatchRepo(info.path).catch(() => {});
     };
   });

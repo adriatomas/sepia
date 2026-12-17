@@ -1,4 +1,4 @@
-// Mirrors crates/gitocean-core/src/model.rs (camelCase JSON).
+// Mirrors crates/sepia-core/src/model.rs (camelCase JSON).
 
 export type RefKind = "head" | "local" | "remote" | "tag";
 export interface RefLabel { name: string; kind: RefKind }
@@ -145,7 +145,7 @@ export interface ForgeInfo {
   path: string;
   remote: string;
   webUrl: string;
-  /** "saved": a token saved in GitOcean; "gh": the GitHub CLI session */
+  /** "saved": a token saved in Sepia; "gh": the GitHub CLI session */
   auth: "saved" | "gh" | null;
 }
 

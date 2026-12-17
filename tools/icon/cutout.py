@@ -1,4 +1,4 @@
-"""Cut the octopus mark out of a GitOcean wordmark image onto a transparent background.
+"""Cut the octopus mark out of a Sepia wordmark image onto a transparent background.
 
 Uses "color to alpha" against the flat background colour, so anti-aliased edges and glows
 keep their colour instead of getting a white/navy fringe.

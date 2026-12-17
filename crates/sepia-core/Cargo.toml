@@ -1,9 +1,9 @@
 [package]
-name = "gitocean-core"
+name = "sepia-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "GitOcean core: git backend, commit-graph layout and RPC dispatcher"
+description = "Sepia core: git backend, commit-graph layout and RPC dispatcher"
 
 [dependencies]
 serde = { version = "1.0.230", features = ["derive"] }

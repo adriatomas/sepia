@@ -1,4 +1,4 @@
-"""Turn GitOcean artwork (square JPG with a rounded card) into a macOS app icon.
+"""Turn Sepia artwork (square JPG with a rounded card) into a macOS app icon.
 
 macOS icon grid: 1024x1024 canvas, 824x824 rounded-square body at (100, 100) with a corner
 radius of ~185 px, plus a soft drop shadow inside the canvas. Also writes an in-app logo

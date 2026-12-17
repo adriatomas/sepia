@@ -53,7 +53,7 @@ pub struct History {
 const MAX_ENTRIES: usize = 50;
 
 /// Message of the hidden stash commit that keeps discarded changes recoverable.
-pub const DISCARD_MESSAGE: &str = "GitOcean: discarded changes";
+pub const DISCARD_MESSAGE: &str = "Sepia: discarded changes";
 
 impl History {
     pub fn record(&mut self, entry: Entry) {
@@ -105,7 +105,7 @@ pub fn is_clean(git: &Git) -> bool {
 
 /// Put every local change (staged, unstaged and untracked; not ignored files) into a
 /// stash commit that is *not* kept in the stash list, and return it. The commit stays
-/// in the object store, so the changes can be brought back while GitOcean remembers it.
+/// in the object store, so the changes can be brought back while Sepia remembers it.
 pub fn put_aside(git: &Git, message: &str) -> Result<String> {
     git.run(&["stash", "push", "--include-untracked", "-q", "-m", message])?;
     let sha = rev(git, "refs/stash").ok_or_else(|| Error::Internal("the stash was not created".into()))?;

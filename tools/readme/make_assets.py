@@ -56,7 +56,7 @@ APPS = [
     # name, size on disk (MB), memory with a repo open (MB), colour
     ("GitKraken 12.8", 665, 747, "#8e7cc3"),
     ("GitHub Desktop 3.4", 398, 595, "#8a94a6"),
-    ("GitOcean 0.1", 5.6, 151, "url(#ocean)"),
+    ("Sepia 0.1", 5.6, 151, "url(#ocean)"),
 ]
 
 
@@ -69,7 +69,7 @@ def chart(title: str, subtitle: str, idx: int, unit: str, y0: int) -> str:
         y = y0 + 52 + i * (bar_h + gap)
         w = max(4.0, width * value / peak)
         label = f"{value:g} {unit}"
-        mine = "GitOcean" in name
+        mine = "Sepia" in name
         rows.append(f'''
     <text class="name{' mine' if mine else ''}" x="{left - 14}" y="{y + 18}" text-anchor="end">{name}</text>
     <rect x="{left}" y="{y}" width="{w:.1f}" height="{bar_h}" rx="7" fill="{app[3]}"/>
@@ -84,7 +84,7 @@ def chart(title: str, subtitle: str, idx: int, unit: str, y0: int) -> str:
 def charts() -> str:
     h = 2 * 190 + 10
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="760" height="{h}" viewBox="0 0 760 {h}" role="img"
-  aria-label="Benchmarks: size on disk and memory use of GitKraken, GitHub Desktop and GitOcean">
+  aria-label="Benchmarks: size on disk and memory use of GitKraken, GitHub Desktop and Sepia">
   <style>
     .card {{ fill: #fbf7ef; stroke: #e6dccb; }}
     .title {{ font: 700 17px {FONT}; fill: #2b2a26; }}

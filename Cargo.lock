@@ -1122,45 +1122,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "gitocean"
-version = "0.1.0"
-dependencies = [
- "gitocean-core",
- "notify-debouncer-mini",
- "objc2",
- "objc2-app-kit",
- "objc2-foundation",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-dialog",
- "tempfile",
-]
-
-[[package]]
-name = "gitocean-core"
-version = "0.1.0"
-dependencies = [
- "portable-pty",
- "security-framework",
- "serde",
- "serde_json",
- "tempfile",
- "thiserror 2.0.21",
- "tiny_http",
- "ureq",
-]
-
-[[package]]
-name = "gitocean-devbridge"
-version = "0.1.0"
-dependencies = [
- "gitocean-core",
- "serde_json",
- "tiny_http",
-]
-
-[[package]]
 name = "glib"
 version = "0.22.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2804,6 +2765,45 @@ checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
 dependencies = [
  "serde",
  "serde_core",
+]
+
+[[package]]
+name = "sepia"
+version = "0.1.0"
+dependencies = [
+ "notify-debouncer-mini",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "sepia-core",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-dialog",
+ "tempfile",
+]
+
+[[package]]
+name = "sepia-core"
+version = "0.1.0"
+dependencies = [
+ "portable-pty",
+ "security-framework",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tiny_http",
+ "ureq",
+]
+
+[[package]]
+name = "sepia-devbridge"
+version = "0.1.0"
+dependencies = [
+ "sepia-core",
+ "serde_json",
+ "tiny_http",
 ]
 
 [[package]]

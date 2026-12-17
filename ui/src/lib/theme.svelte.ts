@@ -7,7 +7,7 @@ import { markDark, markLight } from "./marks";
 export type ThemePref = "system" | "light" | "dark";
 export type Theme = "light" | "dark";
 
-const KEY = "gitocean.theme";
+const KEY = "sepia.theme";
 const media = window.matchMedia("(prefers-color-scheme: dark)");
 
 function storedPref(): ThemePref {

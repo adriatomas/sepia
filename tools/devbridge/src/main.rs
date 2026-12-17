@@ -4,10 +4,10 @@
 //!
 //! Terminal output has no event channel here: the UI long-polls `term.poll {id}`.
 //!
-//! Usage: cargo run -p gitocean-devbridge -- [initial-repo]   (port: GITOCEAN_BRIDGE_PORT, default 7777)
+//! Usage: cargo run -p sepia-devbridge -- [initial-repo]   (port: SEPIA_BRIDGE_PORT, default 7777)
 
-use gitocean_core::rpc::Core;
-use gitocean_core::term::TermEvent;
+use sepia_core::rpc::Core;
+use sepia_core::term::TermEvent;
 use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::sync::{Arc, Condvar, Mutex};
@@ -42,7 +42,7 @@ fn poll(outbox: &Outbox, id: u32) -> Value {
 }
 
 fn main() {
-    let port: u16 = std::env::var("GITOCEAN_BRIDGE_PORT")
+    let port: u16 = std::env::var("SEPIA_BRIDGE_PORT")
         .ok()
         .and_then(|p| p.parse().ok())
         .unwrap_or(7777);
@@ -60,7 +60,7 @@ fn main() {
         cv.notify_all();
     }));
     let server = tiny_http::Server::http(("127.0.0.1", port)).expect("could not bind the dev bridge port");
-    eprintln!("gitocean-devbridge listening on http://127.0.0.1:{port}/rpc");
+    eprintln!("sepia-devbridge listening on http://127.0.0.1:{port}/rpc");
 
     // one thread per request: terminal long-polls must not block the other calls
     for mut req in server.incoming_requests() {

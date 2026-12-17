@@ -2,9 +2,9 @@
 //! real git repositories. The remotes say github.com / gitlab.com, but
 //! `url.<local>.insteadOf` sends git's own traffic to a local bare repository.
 
-use gitocean_core::forge::Forge;
-use gitocean_core::rpc::Core;
-use gitocean_core::secrets::Secrets;
+use sepia_core::forge::Forge;
+use sepia_core::rpc::Core;
+use sepia_core::secrets::Secrets;
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -14,7 +14,7 @@ static ENV: Once = Once::new();
 
 fn isolate_git_config() {
     ENV.call_once(|| {
-        let dir = std::env::temp_dir().join(format!("gitocean-forge-gitconfig-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sepia-forge-gitconfig-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let cfg = dir.join("gitconfig");
         std::fs::write(

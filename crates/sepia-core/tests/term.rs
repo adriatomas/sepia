@@ -1,7 +1,7 @@
 //! Integrated terminal against a real PTY (`/bin/sh`, so the user's shell config
 //! never runs in tests).
 
-use gitocean_core::term::{TermEvent, Terminals};
+use sepia_core::term::{TermEvent, Terminals};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -93,6 +93,6 @@ fn close_kills_the_shell_and_several_can_coexist() {
 #[test]
 fn rejects_a_missing_folder() {
     let t = Terminals::default();
-    let err = t.open(std::path::Path::new("/no/existe/gitocean"), 80, 24, Some(&sh())).unwrap_err();
+    let err = t.open(std::path::Path::new("/no/existe/sepia"), 80, 24, Some(&sh())).unwrap_err();
     assert_eq!(err.code(), "invalid_params");
 }

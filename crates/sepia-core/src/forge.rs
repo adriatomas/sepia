@@ -171,7 +171,7 @@ pub fn detect(repo: &Repo) -> Result<Option<ForgeRepo>> {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum AuthSource {
-    /// A token the user pasted into GitOcean.
+    /// A token the user pasted into Sepia.
     Saved,
     /// The session of the GitHub CLI.
     Gh,
@@ -204,13 +204,13 @@ impl Forge {
         Self { agent, api_override, use_gh_cli, secrets, gh_tokens: Mutex::new(HashMap::new()) }
     }
 
-    /// `GITOCEAN_FORGE_API` (fake API for development), `GITOCEAN_NO_GH` (ignore
-    /// the gh CLI), `GITOCEAN_SECRETS_FILE` (see [`Secrets::from_env`]).
+    /// `SEPIA_FORGE_API` (fake API for development), `SEPIA_NO_GH` (ignore
+    /// the gh CLI), `SEPIA_SECRETS_FILE` (see [`Secrets::from_env`]).
     pub fn from_env(config_dir: &std::path::Path) -> Self {
         Self::new(
             Secrets::from_env(config_dir),
-            std::env::var("GITOCEAN_FORGE_API").ok().filter(|s| !s.is_empty()),
-            std::env::var_os("GITOCEAN_NO_GH").is_none(),
+            std::env::var("SEPIA_FORGE_API").ok().filter(|s| !s.is_empty()),
+            std::env::var_os("SEPIA_NO_GH").is_none(),
         )
     }
 

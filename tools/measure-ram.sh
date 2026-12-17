@@ -11,10 +11,10 @@ REPO="${1:?repo path}"
 SETTLE="${2:-12}"
 RUNS="${3:-3}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BIN="$ROOT/target/release/bundle/macos/GitOcean.app/Contents/MacOS/gitocean"
-[ -x "$BIN" ] || BIN=/Applications/GitOcean.app/Contents/MacOS/gitocean
+BIN="$ROOT/target/release/bundle/macos/Sepia.app/Contents/MacOS/sepia"
+[ -x "$BIN" ] || BIN=/Applications/Sepia.app/Contents/MacOS/sepia
 [ -x "$BIN" ] || { echo "build the app first (see README)"; exit 1; }
-TMP="${TMPDIR:-/tmp}/gitocean-measure"
+TMP="${TMPDIR:-/tmp}/sepia-measure"
 mkdir -p "$TMP"
 
 webkit_pids() { ps -axo pid=,comm= | awk '/com\.apple\.WebKit\./ {print $1}' | sort; }
@@ -23,7 +23,7 @@ footprint_mb() { footprint -p "$1" 2>/dev/null | awk '/phys_footprint:/ {v=$2; i
 results=()
 for run in $(seq 1 "$RUNS"); do
   BEFORE="$(webkit_pids)"
-  GITOCEAN_CONFIG_DIR="$TMP/config" GITOCEAN_NO_GH=1 GITOCEAN_SECRETS_FILE="$TMP/secrets.json" "$BIN" "$REPO" >/dev/null 2>&1 &
+  SEPIA_CONFIG_DIR="$TMP/config" SEPIA_NO_GH=1 SEPIA_SECRETS_FILE="$TMP/secrets.json" "$BIN" "$REPO" >/dev/null 2>&1 &
   APP=$!
   sleep "$SETTLE"
   NEW="$(comm -13 <(echo "$BEFORE") <(webkit_pids))"   # WebKit helpers started by the app

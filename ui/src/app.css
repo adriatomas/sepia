@@ -1,4 +1,4 @@
-/* GitOcean themes. `data-theme` on <html> is "light" or "dark" (see lib/theme.svelte.ts):
+/* Sepia themes. `data-theme` on <html> is "light" or "dark" (see lib/theme.svelte.ts):
    - light ("sand"): warm beige surfaces, cream cards, warm shadows, sea-teal accent.
    - dark ("abyss"): deep navy, cyan/violet accents, glowing graph nodes. */
 :root {

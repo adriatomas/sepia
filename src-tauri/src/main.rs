@@ -1,7 +1,7 @@
-// GitOcean desktop shell: one window, one RPC command, one file watcher.
+// Sepia desktop shell: one window, one RPC command, one file watcher.
 // No telemetry, no updater. Network: only git remotes and their GitHub/GitLab API.
 
-use gitocean_core::rpc::Core;
+use sepia_core::rpc::Core;
 use notify_debouncer_mini::{new_debouncer, notify::RecursiveMode, DebounceEventResult, DebouncedEventBatch, Debouncer};
 use serde_json::Value;
 use std::path::{Path, PathBuf};
@@ -98,7 +98,7 @@ fn all_ignored(root: &Path, paths: &[PathBuf]) -> bool {
         input.push(0);
     }
     // tracked files are never reported as ignored, even inside an ignored folder
-    let git = gitocean_core::git::Git::new(root);
+    let git = sepia_core::git::Git::new(root);
     match git.exec(&["check-ignore", "--stdin", "-z"], Some(&input)) {
         Ok(out) if out.code == Some(0) => out.stdout.split(|b| *b == 0).filter(|s| !s.is_empty()).count() >= paths.len(),
         _ => false, // exit 1: nothing ignored; errors: refresh to be safe
@@ -233,7 +233,7 @@ mod dock {
     }
 }
 
-/// `gitocean /path/to/repo` or `open -a GitOcean --args /path/to/repo`.
+/// `sepia /path/to/repo` or `open -a Sepia --args /path/to/repo`.
 fn initial_repo_from_args() -> Option<PathBuf> {
     std::env::args()
         .skip(1)
@@ -246,16 +246,16 @@ fn initial_repo_from_args() -> Option<PathBuf> {
 /// one and ⇧⌘T reopens the last closed; Edit keeps copy/paste working in text fields.
 fn build_menu(app: &tauri::AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
     let sep = || PredefinedMenuItem::separator(app);
-    let app_menu = Submenu::with_items(app, "GitOcean", true, &[
-        &PredefinedMenuItem::about(app, Some("About GitOcean"), None)?,
+    let app_menu = Submenu::with_items(app, "Sepia", true, &[
+        &PredefinedMenuItem::about(app, Some("About Sepia"), None)?,
         &sep()?,
         &PredefinedMenuItem::services(app, Some("Services"))?,
         &sep()?,
-        &PredefinedMenuItem::hide(app, Some("Hide GitOcean"))?,
+        &PredefinedMenuItem::hide(app, Some("Hide Sepia"))?,
         &PredefinedMenuItem::hide_others(app, Some("Hide Others"))?,
         &PredefinedMenuItem::show_all(app, Some("Show All"))?,
         &sep()?,
-        &PredefinedMenuItem::quit(app, Some("Quit GitOcean"))?,
+        &PredefinedMenuItem::quit(app, Some("Quit Sepia"))?,
     ])?;
     let file = Submenu::with_items(app, "File", true, &[
         &MenuItem::with_id(app, "new-tab", "New Tab", true, Some("CmdOrCtrl+T"))?,
@@ -315,5 +315,5 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![rpc, watch_repo, set_dock_icon, open_external])
         .run(tauri::generate_context!())
-        .expect("error while running GitOcean");
+        .expect("error while running Sepia");
 }

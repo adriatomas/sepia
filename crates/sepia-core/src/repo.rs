@@ -9,8 +9,8 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStdout};
 
 /// Marker (in .git) holding the stash commit of changes a pull put aside.
-const AUTOSTASH_MARKER: &str = "GITOCEAN_AUTOSTASH";
-pub const AUTOSTASH_MESSAGE: &str = "GitOcean: local changes put aside for a pull";
+const AUTOSTASH_MARKER: &str = "SEPIA_AUTOSTASH";
+pub const AUTOSTASH_MESSAGE: &str = "Sepia: local changes put aside for a pull";
 
 /// What happened to the local changes around a pull.
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -562,7 +562,7 @@ impl Repo {
             .duration_since(std::time::UNIX_EPOCH)
             .map(|d| d.as_nanos())
             .unwrap_or(0);
-        let dir = std::env::temp_dir().join(format!("gitocean-rebase-{}-{nanos}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("sepia-rebase-{}-{nanos}", std::process::id()));
         std::fs::create_dir_all(&dir)?;
         let mut todo = String::new();
         for (i, s) in steps.iter().enumerate() {

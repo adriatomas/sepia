@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "GitOcean",
+  "productName": "Sepia",
   "version": "0.1.0",
-  "identifier": "dev.local.gitocean",
+  "identifier": "dev.local.sepia",
   "build": {
     "frontendDist": "../ui/dist",
     "devUrl": "http://localhost:5174"
@@ -11,7 +11,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "GitOcean",
+        "title": "Sepia",
         "width": 1440,
         "height": 900,
         "minWidth": 980,

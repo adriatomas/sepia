@@ -16,7 +16,7 @@
   // Tabs: one repository (or the welcome page) each. Only the active tab is mounted,
   // so open tabs cost almost no memory; their paths are remembered between launches.
   type Tab = { id: number; repo: RepoInfo | null };
-  const STORE = "gitocean.tabs";
+  const STORE = "sepia.tabs";
 
   let tabs = $state<Tab[]>([]);
   let activeId = $state(0);
@@ -115,11 +115,11 @@
       const typing = !!el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable);
       // text fields keep normal text undo; elsewhere it is the repo's undo
       if (typing) document.execCommand(id);
-      else window.dispatchEvent(new CustomEvent(`gitocean:${id}`));
+      else window.dispatchEvent(new CustomEvent(`sepia:${id}`));
       return;
     }
     if (id === "toggle-terminal") {
-      window.dispatchEvent(new CustomEvent("gitocean:terminal"));
+      window.dispatchEvent(new CustomEvent("sepia:terminal"));
       return;
     }
     if (id === "new-tab") newTab(null);
@@ -151,7 +151,7 @@
       try {
         const stored = JSON.parse(localStorage.getItem(STORE) ?? "null") as { paths: (string | null)[]; active: number } | null;
         const { path: lastOrArg, fromArgs } = await call<{ path: string | null; fromArgs: boolean }>("app.initialRepo");
-        // saved tabs win over "last repo opened"; an explicit argument (open -a GitOcean --args …) wins over both
+        // saved tabs win over "last repo opened"; an explicit argument (open -a Sepia --args …) wins over both
         const initial = fromArgs || !stored?.paths?.length ? lastOrArg : null;
         let activeIndex = stored?.active ?? 0;
         for (const p of stored?.paths ?? []) {

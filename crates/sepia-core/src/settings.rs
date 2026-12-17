@@ -27,15 +27,31 @@ pub struct Settings {
     pub last_clone_dir: Option<String>,
 }
 
-/// `~/Library/Application Support/GitOcean`, overridable with `GITOCEAN_CONFIG_DIR`.
+/// `~/Library/Application Support/Sepia`, overridable with `SEPIA_CONFIG_DIR`.
 pub fn default_dir() -> PathBuf {
-    if let Ok(dir) = std::env::var("GITOCEAN_CONFIG_DIR") {
+    if let Ok(dir) = std::env::var("SEPIA_CONFIG_DIR") {
         return PathBuf::from(dir);
     }
     let home = std::env::var("HOME").unwrap_or_else(|_| ".".into());
-    Path::new(&home)
-        .join("Library/Application Support")
-        .join(crate::APP_NAME)
+    let support = Path::new(&home).join("Library/Application Support");
+    let dir = support.join(crate::APP_NAME);
+    migrate_legacy(&support.join(LEGACY_NAME), &dir);
+    dir
+}
+
+/// The app was called GitOcean before; its settings move over once.
+const LEGACY_NAME: &str = "GitOcean";
+
+/// Copy `settings.json` from the old folder if the new one has none yet. The old
+/// folder is left in place (nothing is deleted).
+pub fn migrate_legacy(old: &Path, new: &Path) {
+    let (from, to) = (old.join("settings.json"), new.join("settings.json"));
+    if to.exists() || !from.exists() {
+        return;
+    }
+    if std::fs::create_dir_all(new).is_ok() {
+        let _ = std::fs::copy(&from, &to);
+    }
 }
 
 pub struct Store {
@@ -128,6 +144,26 @@ impl Store {
         let mut s = self.load();
         s.last_repo = None;
         self.save(&s)
+    }
+}
+
+#[cfg(test)]
+mod legacy_tests {
+    use super::*;
+
+    #[test]
+    fn settings_move_over_from_the_old_name_once() {
+        let tmp = tempfile::tempdir().unwrap();
+        let (old, new) = (tmp.path().join("GitOcean"), tmp.path().join("Sepia"));
+        std::fs::create_dir_all(&old).unwrap();
+        std::fs::write(old.join("settings.json"), r#"{"recent":[{"path":"/r","name":"r","openedAt":1}]}"#).unwrap();
+        migrate_legacy(&old, &new);
+        assert_eq!(Store::new(&new).load().recent[0].path, "/r");
+        assert!(old.join("settings.json").exists(), "the old folder is left alone");
+        // later changes in the new folder are never overwritten
+        std::fs::write(new.join("settings.json"), "{}").unwrap();
+        migrate_legacy(&old, &new);
+        assert!(Store::new(&new).load().recent.is_empty());
     }
 }
 
