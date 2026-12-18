@@ -20,7 +20,7 @@
   <img src="docs/images/badges/svelte.svg" alt="UI: Svelte 5">
   <img src="docs/images/badges/size.svg" alt="App size: 5.6 MB">
   <img src="docs/images/badges/telemetry.svg" alt="Telemetry: none">
-  <img src="docs/images/badges/license.svg" alt="License: MIT">
+  <a href="LICENSE"><img src="docs/images/badges/license.svg" alt="License: MIT"></a>
 </p>
 
 <p align="center">
@@ -297,4 +297,4 @@ reserves. Sepia is not affiliated with Git, GitKraken, Axosoft or GitHub.
 
 ## 📄 License
 
-MIT.
+[MIT](LICENSE) © 2026 Adria Tomas Altes.
